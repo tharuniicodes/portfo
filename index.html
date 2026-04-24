@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tharuni Priya Arava</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="av-canvas" aria-hidden="true"></canvas>
+  <div id="particles" aria-hidden="true"></div>
+  <div id="lightning-c" aria-hidden="true"></div>
+  <div class="scan-line" aria-hidden="true"></div>
+
+  <div class="hud-c hud-tl" id="web-tl" aria-hidden="true"></div>
+  <div class="hud-c hud-tr" id="web-tr" aria-hidden="true"></div>
+  <div class="hud-c hud-bl" id="cap-shield" aria-hidden="true"></div>
+  <div class="hud-c hud-br" id="crosshair" aria-hidden="true"></div>
+  <div class="av-power hulk-crack" id="hulk-crack" aria-hidden="true"></div>
+  <div class="effect-layer" aria-hidden="true">
+    <div class="thor-lightning thor-lightning-left">
+      <span class="bolt-main"></span>
+      <span class="bolt-branch branch-left"></span>
+      <span class="bolt-branch branch-right"></span>
+      <span class="bolt-branch branch-low-left"></span>
+      <span class="bolt-branch branch-low-right"></span>
+    </div>
+    <div class="thor-lightning thor-lightning-right">
+      <span class="bolt-main"></span>
+      <span class="bolt-branch branch-left"></span>
+      <span class="bolt-branch branch-right"></span>
+      <span class="bolt-branch branch-low-left"></span>
+      <span class="bolt-branch branch-low-right"></span>
+    </div>
+    <div class="storm-rain"></div>
+    <div class="storm-flash"></div>
+    <div class="weapon-sigil hammer-sigil"><span></span></div>
+    <div class="weapon-sigil shield-sigil"></div>
+    <div class="weapon-sigil reactor-sigil"></div>
+    <div class="weapon-sigil energy-baton left"></div>
+    <div class="weapon-sigil energy-baton right"></div>
+    <div class="weapon-sigil quantum-sigil"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="weapon-sigil cosmic-sigil"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <audio id="avAudio" loop preload="auto" src="audio.mp3"></audio>
+
+  <nav class="top-nav" aria-label="Primary navigation">
+    <button class="nav-logo" type="button" data-page="home">THARUNI</button>
+
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link active" id="nl-home" type="button" data-page="home">HOME</button>
+      <button class="nav-link" id="nl-about" type="button" data-page="about">ABOUT</button>
+      <button class="nav-link" id="nl-skills" type="button" data-page="skills">SKILLS</button>
+      <button class="nav-link" id="nl-projects" type="button" data-page="projects">PROJECTS</button>
+      <button class="nav-link" id="nl-certifications" type="button" data-page="certifications">CERTIFICATIONS</button>
+      <button class="nav-link" id="nl-experience" type="button" data-page="experience">EXPERIENCE</button>
+      <button class="nav-link" id="nl-contact" type="button" data-page="contact">CONTACT</button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="av-toggle" id="avToggle" type="button" aria-pressed="false">
+        <span class="av-toggle-label" id="avLabel">POWER MODE</span>
+        <span class="toggle-pill" aria-hidden="true"></span>
+      </button>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <div class="audio-bar" aria-label="Power mode audio">
+    <span class="audio-icon" aria-hidden="true">⚡</span>
+    <div>
+      <span class="audio-title">POWER SCORE</span>
+      <div class="waveform" id="waveform" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <input class="vol-slider" id="volSlider" type="range" min="0" max="1" step="0.05" value="0.65" aria-label="Audio volume">
+  </div>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="home-hero">
+        <div class="av-emblem" aria-hidden="true">
+          <svg viewBox="0 0 120 120" role="img">
+            <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="7"></circle>
+            <path d="M65 18 28 77h24l-8 25 46-60H65z" fill="currentColor"></path>
+            <path d="M79 77h20L83 52z" fill="currentColor"></path>
+          </svg>
+        </div>
+
+        <div class="home-photo-wrap">
+          <img class="home-photo" src="2.jpg" alt="Tharuni Priya Arava portrait">
+          <div class="photo-badge" aria-hidden="true">⚡</div>
+        </div>
+
+        <p class="home-tag" id="hTag">FULL STACK &amp; AI DEVELOPER</p>
+        <h1 class="home-name">Tharuni Priya Arava</h1>
+        <p class="home-role" id="hRole">Building Tomorrow's Systems Today</p>
+        <p class="home-bio" id="hBio">Computer Science undergraduate passionate about building scalable, real-world applications using full-stack technologies and AI, crafting production-ready systems with cloud deployment and automation.</p>
+
+        <div class="home-btns">
+          <button class="btn btn-fill" id="hBtn1" type="button" data-page="projects">VIEW PROJECTS</button>
+          <button class="btn btn-out" id="hBtn2" type="button" data-page="contact">GET IN TOUCH</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-about">
+      <div class="section-wrap">
+        <div class="sec-head fi">
+          <span class="sec-num">ABOUT</span>
+          <h2 class="sec-title" id="aTitle">WHO I AM</h2>
+          <div class="sec-line"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-photo-col fi">
+            <div class="about-photos">
+              <div class="about-photo-main portrait-panel">
+                <img class="portrait-photo" src="1.JPG" alt="Tharuni Priya Arava portrait wearing sunglasses">
+                <div class="portrait-copy">
+                  <span>THARUNI</span>
+                  <strong>AI + FULL STACK</strong>
+                </div>
+              </div>
+              <div class="about-photo-grid">
+                <div class="about-photo-sm mini-panel">NARAYANA<br>2021-2023</div>
+                <div class="about-photo-sm mini-panel">96.6%<br>INTERMEDIATE</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-info">
+            <p class="about-intro fi">Hi, I'm <span>Tharuni Priya Arava</span>, a passionate developer building the future one line of code at a time.</p>
+
+            <article class="about-block fi">
+              <h3 class="about-block-title">MY STORY</h3>
+              <p class="about-text">I'm a Computer Science undergraduate at KL University with a deep passion for full-stack development and artificial intelligence. I thrive at the intersection of technology and impact, building systems that solve real-world problems.</p>
+            </article>
+
+            <article class="about-block fi">
+              <h3 class="about-block-title">WHAT I DO</h3>
+              <p class="about-text">From AI-driven healthcare solutions to real-time streaming systems and cloud-based applications, I engineer production-ready software end to end. I have strong foundations in data structures, algorithms, and system design.</p>
+            </article>
+
+            <div class="stat-row fi">
+              <div class="stat-card"><span class="stat-num">9.65</span><span class="stat-lbl">CGPA</span></div>
+              <div class="stat-card"><span class="stat-num">96.6%</span><span class="stat-lbl">PERCENTAGE</span></div>
+              <div class="stat-card"><span class="stat-num">5+</span><span class="stat-lbl">PROJECTS</span></div>
+              <div class="stat-card"><span class="stat-num">1</span><span class="stat-lbl">PATENT</span></div>
+              <div class="stat-card"><span class="stat-num">1</span><span class="stat-lbl">SCOPUS PAPER</span></div>
+            </div>
+
+            <article class="edu-card fi">
+              <div class="edu-icon" aria-hidden="true">🎓</div>
+              <div>
+                <h3 class="edu-name">B.Tech - Computer Science (Hons. Research)</h3>
+                <p class="edu-inst">KL UNIVERSITY</p>
+                <span class="edu-badge">CGPA: 9.65 / 10</span>
+                <div class="edu-extra">
+                  <span>Intermediate: 96.6%</span>
+                  <span>Narayana Junior College</span>
+                  <span>2021-2023</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="about-block fi">
+              <h3 class="about-block-title">ACHIEVEMENTS</h3>
+              <p class="about-text">Patent in Compact Antenna Research<br>Published a Scopus-indexed paper<br>End-to-end AI Healthcare System built from scratch<br>Designed real-time WebSocket streaming pipeline</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-skills">
+      <div class="section-wrap">
+        <div class="av-banner">
+          <div class="av-banner-icon" aria-hidden="true">⚡</div>
+          <div class="av-banner-txt"><strong>POWER GRID ACTIVE</strong><br>HIGH-ENERGY INTERFACE · EFFECT LAYER ONLINE</div>
+        </div>
+
+        <div class="sec-head fi">
+          <span class="sec-num">SKILLS</span>
+          <h2 class="sec-title">TECH ARSENAL</h2>
+          <div class="sec-line"></div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card fi" data-h="iron">
+            <h3 class="skill-head"><span class="skill-icon-big" aria-hidden="true">☕</span> PROGRAMMING</h3>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span></div>
+            <p class="hero-tag">PRECISION LOGIC CORE</p>
+          </article>
+          <article class="skill-card fi" data-h="cap">
+            <h3 class="skill-head"><span class="skill-icon-big" aria-hidden="true">🎨</span> FRONTEND</h3>
+            <div class="tags"><span class="tag">React</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+            <p class="hero-tag">RESPONSIVE VISUAL LAYER</p>
+          </article>
+          <article class="skill-card fi" data-h="hulk">
+            <h3 class="skill-head"><span class="skill-icon-big" aria-hidden="true">⚙️</span> BACKEND</h3>
+            <div class="tags"><span class="tag">Spring Boot</span><span class="tag">Node.js</span><span class="tag">REST APIs</span></div>
+            <p class="hero-tag">HIGH-LOAD SERVER POWER</p>
+          </article>
+          <article class="skill-card fi" data-h="thor">
+            <h3 class="skill-head"><span class="skill-icon-big" aria-hidden="true">🗄️</span> DATABASE</h3>
+            <div class="tags"><span class="tag">MongoDB</span><span class="tag">SQL</span></div>
+            <p class="hero-tag">SECURE DATA VAULT</p>
+          </article>
+          <article class="skill-card fi" data-h="widow">
+            <h3 class="skill-head"><span class="skill-icon-big" aria-hidden="true">☁️</span> CLOUD &amp; DEVOPS</h3>
+            <div class="tags"><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">CI/CD</span><span class="tag">Docker</span></div>
+            <p class="hero-tag">CLOUD DEPLOYMENT GRID</p>
+          </article>
+          <article class="skill-card fi" data-h="hawk">
+            <h3 class="skill-head"><span class="skill-icon-big" aria-hidden="true">🛠️</span> TOOLS</h3>
+            <div class="tags"><span class="tag">Git</span><span class="tag">WebSockets</span><span class="tag">API Integration</span></div>
+            <p class="hero-tag">ACCURATE BUILD TOOLING</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-projects">
+      <div class="section-wrap">
+        <div class="sec-head fi">
+          <span class="sec-num">PROJECTS</span>
+          <h2 class="sec-title" id="pTitle">WHAT I'VE BUILT</h2>
+          <div class="sec-line"></div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="proj-card fi">
+            <div class="proj-num">01</div>
+            <div class="proj-emoji" aria-hidden="true">🩺</div>
+            <p class="mission-tag">CLASSIFIED BUILD 01</p>
+            <h3 class="proj-title">AI Skin Disease Prediction System</h3>
+            <p class="proj-desc">Deep learning model detecting skin diseases through a full-stack React and Spring Boot app with MongoDB, authentication, and an optimized model inference pipeline.</p>
+            <div class="proj-tech"><span class="tech">React</span><span class="tech">Spring Boot</span><span class="tech">MongoDB</span><span class="tech">Deep Learning</span></div>
+          </article>
+
+          <article class="proj-card fi">
+            <div class="proj-num">02</div>
+            <div class="proj-emoji" aria-hidden="true">🎙️</div>
+            <p class="mission-tag">CLASSIFIED BUILD 02</p>
+            <h3 class="proj-title">Target Speaker Platform</h3>
+            <p class="proj-desc">Speaker recognition and diarization backend with Whisper speech-to-text and a real-time streaming audio pipeline over WebSockets.</p>
+            <div class="proj-tech"><span class="tech">Whisper AI</span><span class="tech">WebSockets</span><span class="tech">Python</span><span class="tech">Streaming</span></div>
+          </article>
+
+          <article class="proj-card fi">
+            <div class="proj-num">03</div>
+            <div class="proj-emoji" aria-hidden="true">🎵</div>
+            <p class="mission-tag">CLASSIFIED BUILD 03</p>
+            <h3 class="proj-title">Spotify Clone</h3>
+            <p class="proj-desc">Full-stack music streaming app with React and Node.js, including playlists, authentication, streaming, AWS deployment, and CI/CD pipelines.</p>
+            <div class="proj-tech"><span class="tech">React</span><span class="tech">Node.js</span><span class="tech">AWS</span><span class="tech">CI/CD</span></div>
+          </article>
+
+          <article class="proj-card fi">
+            <div class="proj-num">04</div>
+            <div class="proj-emoji" aria-hidden="true">🏥</div>
+            <p class="mission-tag">CLASSIFIED BUILD 04</p>
+            <h3 class="proj-title">Hospital Readmission Prediction</h3>
+            <p class="proj-desc">Predictive ML system using Electronic Health Records to identify high-risk patients and forecast 30-day readmission risk.</p>
+            <div class="proj-tech"><span class="tech">Python</span><span class="tech">Scikit-learn</span><span class="tech">EHR Data</span><span class="tech">Pandas</span></div>
+          </article>
+
+          <article class="proj-card fi">
+            <div class="proj-num">05</div>
+            <div class="proj-emoji" aria-hidden="true">⛓️</div>
+            <p class="mission-tag">CLASSIFIED BUILD 05</p>
+            <h3 class="proj-title">Healthcare Blockchain Escrow</h3>
+            <p class="proj-desc">Decentralized escrow platform for transparent healthcare payments, using smart contracts to release funds after verified service delivery.</p>
+            <div class="proj-tech"><span class="tech">Blockchain</span><span class="tech">Solidity</span><span class="tech">Smart Contracts</span><span class="tech">Web3.js</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-certifications">
+      <div class="section-wrap">
+        <div class="sec-head fi">
+          <span class="sec-num">CERTIFICATIONS</span>
+          <h2 class="sec-title">LICENSES &amp; CERTIFICATIONS</h2>
+          <div class="sec-line"></div>
+        </div>
+
+        <p class="section-intro fi">Credentials and certificates from my LinkedIn profile, covering cloud, automation, databases, AI, networking, and analytics.</p>
+
+        <div class="cert-grid">
+          <article class="cert-card fi">
+            <div class="cert-mark infosys">IS</div>
+            <div class="cert-body">
+              <p class="cert-issuer">Infosys Springboard</p>
+              <h3 class="cert-title">AI-Based Intelligent System for Skin Disease Detection with Healthcare Recommendation</h3>
+              <p class="cert-meta">Issued Apr 2026</p>
+              <div class="cert-tags"><span>Machine Learning</span><span>Image Classification</span><span>Healthcare AI</span></div>
+            </div>
+          </article>
+
+          <article class="cert-card fi">
+            <div class="cert-mark automation">A</div>
+            <div class="cert-body">
+              <p class="cert-issuer">Automation Anywhere</p>
+              <h3 class="cert-title">Automation Anywhere Certified Essentials RPA Professional (Automation 360) - 2023</h3>
+              <p class="cert-meta">Issued Jan 2026</p>
+              <p class="cert-id">Credential ID 173202601</p>
+              <div class="cert-tags"><span>RPA</span><span>Automation 360</span><span>Process Automation</span></div>
+            </div>
+          </article>
+
+          <article class="cert-card fi">
+            <div class="cert-mark mongo">M</div>
+            <div class="cert-body">
+              <p class="cert-issuer">MongoDB</p>
+              <h3 class="cert-title">MongoDB Certified Developer, Associate (C100DEV)</h3>
+              <p class="cert-meta">Issued Nov 2025</p>
+              <div class="cert-tags"><span>MongoDB Fundamentals</span><span>Data Modeling</span><span>Relationships</span></div>
+            </div>
+          </article>
+
+          <article class="cert-card fi">
+            <div class="cert-mark microsoft">MS</div>
+            <div class="cert-body">
+              <p class="cert-issuer">Microsoft</p>
+              <h3 class="cert-title">Microsoft Certified: Azure Fundamentals</h3>
+              <p class="cert-meta">Issued Aug 2025</p>
+              <p class="cert-id">Credential ID bcMo-sF7K</p>
+              <div class="cert-tags"><span>Azure</span><span>Cloud Concepts</span><span>Cloud Principles</span></div>
+            </div>
+          </article>
+
+          <article class="cert-card fi">
+            <div class="cert-mark salesforce">SF</div>
+            <div class="cert-body">
+              <p class="cert-issuer">Salesforce</p>
+              <h3 class="cert-title">Salesforce Certified Agentforce Specialist</h3>
+              <p class="cert-meta">Issued Oct 2025</p>
+              <p class="cert-id">Credential ID 6900171</p>
+              <div class="cert-tags"><span>AI Agents</span><span>Data Cloud</span><span>Einstein Trust Layer</span></div>
+            </div>
+          </article>
+
+          <article class="cert-card fi">
+            <div class="cert-mark oracle">OC</div>
+            <div class="cert-body">
+              <p class="cert-issuer">Oracle</p>
+              <h3 class="cert-title">Oracle Cloud Infrastructure 2025 Certified Architect Associate</h3>
+              <p class="cert-meta">Issued Oct 2025</p>
+              <p class="cert-id">Credential ID 323321936OCI25CAA</p>
+              <div class="cert-tags"><span>OCI Architecture</span><span>Multi-tier Deployment</span><span>Cloud Design</span></div>
+            </div>
+          </article>
+
+          <article class="cert-card fi">
+            <div class="cert-mark aviatrix">AX</div>
+            <div class="cert-body">
+              <p class="cert-issuer">Aviatrix</p>
+              <h3 class="cert-title">Aviatrix Certified Engineer (ACE) - Multicloud Network Associate</h3>
+              <p class="cert-meta">Issued Oct 2025 - Expires Oct 2028</p>
+              <p class="cert-id">Credential ID 2025-28499</p>
+              <div class="cert-tags"><span>Network Operations</span><span>Cloud Security</span><span>Multicloud Networking</span></div>
+            </div>
+          </article>
+
+          <article class="cert-card fi">
+            <div class="cert-mark bsnl">BS</div>
+            <div class="cert-body">
+              <p class="cert-issuer">Bharat Sanchar Nigam Limited</p>
+              <h3 class="cert-title">Online Internship Training - 4 Weeks with Project</h3>
+              <p class="cert-meta">Online training certificate</p>
+              <div class="cert-tags"><span>Project Work</span><span>Telecommunications</span><span>Internship Training</span></div>
+            </div>
+          </article>
+
+          <article class="cert-card fi">
+            <div class="cert-mark eduskills">ES</div>
+            <div class="cert-body">
+              <p class="cert-issuer">EduSkills Foundation in collaboration with AICTE</p>
+              <h3 class="cert-title">EduSkills Virtual Internship Program</h3>
+              <p class="cert-meta">Issued Jul 2025</p>
+              <p class="cert-id">Credential ID 712f1ee0c94fbd39c9c17698d157a9b6</p>
+              <div class="cert-tags"><span>Data Analyst Virtual Internship</span><span>AICTE</span><span>Analytics</span></div>
+            </div>
+          </article>
+
+          <article class="cert-card fi">
+            <div class="cert-mark deloitte">D</div>
+            <div class="cert-body">
+              <p class="cert-issuer">Forage</p>
+              <h3 class="cert-title">Deloitte Australia - Data Analytics Job Simulation</h3>
+              <p class="cert-meta">Issued May 2025</p>
+              <p class="cert-id">Credential ID vdtPRY6BAFxEvNhqj</p>
+              <div class="cert-tags"><span>Data Analytics</span><span>Job Simulation</span><span>Business Insights</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-experience">
+      <div class="section-wrap">
+        <div class="sec-head fi">
+          <span class="sec-num">EXPERIENCE</span>
+          <h2 class="sec-title">VIRTUAL INTERNSHIPS</h2>
+          <div class="sec-line"></div>
+        </div>
+
+        <p class="section-intro fi">Remote internships, online training programs, and virtual job simulations from my LinkedIn experience and credentials.</p>
+
+        <div class="experience-list">
+          <article class="experience-card fi">
+            <div class="experience-date">Dec 2025 - Present</div>
+            <div class="experience-body">
+              <p class="experience-company">Infosys Springboard - Internship</p>
+              <h3 class="experience-title">AI-Based Intelligent System for Skin Disease Detection with Healthcare Recommendation</h3>
+              <p class="experience-location">India - Remote</p>
+              <p class="experience-desc">Built an AI-based skin disease prediction system using EfficientNet and Flask. Developed a full-stack web app enabling image upload, prediction, and healthcare recommendations.</p>
+              <div class="cert-tags"><span>Machine Learning</span><span>Image Processing</span><span>Flask</span><span>Healthcare AI</span></div>
+            </div>
+          </article>
+
+          <article class="experience-card fi">
+            <div class="experience-date">Jun 2025 - Apr 2026</div>
+            <div class="experience-body">
+              <p class="experience-company">VaultofCodes - Internship</p>
+              <h3 class="experience-title">Summer Intern at VaultofCodes</h3>
+              <p class="experience-location">Hyderabad, Telangana, India - Remote</p>
+              <p class="experience-desc">Gaining hands-on experience in software development while working on coding projects, collaborating with the team, and improving through code reviews.</p>
+              <div class="cert-tags"><span>Problem Solving</span><span>Code Reviews</span><span>Software Development</span><span>Collaboration</span></div>
+            </div>
+          </article>
+
+          <article class="experience-card fi">
+            <div class="experience-date">4 Weeks</div>
+            <div class="experience-body">
+              <p class="experience-company">Bharat Sanchar Nigam Limited</p>
+              <h3 class="experience-title">Online Internship Training - 4 Weeks with Project</h3>
+              <p class="experience-location">Online</p>
+              <p class="experience-desc">Completed online internship training with project work through BSNL, focused on practical exposure and applied learning.</p>
+              <div class="cert-tags"><span>Online Internship</span><span>Project Work</span><span>Telecommunications</span></div>
+            </div>
+          </article>
+
+          <article class="experience-card fi">
+            <div class="experience-date">Apr 2025 - Jun 2025</div>
+            <div class="experience-body">
+              <p class="experience-company">EduSkills Foundation in collaboration with AICTE</p>
+              <h3 class="experience-title">Data Analyst Virtual Internship</h3>
+              <p class="experience-location">Virtual Internship Program</p>
+              <p class="experience-desc">Completed the EduSkills virtual internship program with data analyst focused training, analytics practice, and certificate-backed project work.</p>
+              <div class="cert-tags"><span>Data Analysis</span><span>Analytics</span><span>AICTE</span><span>Virtual Internship</span></div>
+            </div>
+          </article>
+
+          <article class="experience-card fi">
+            <div class="experience-date">May 2025</div>
+            <div class="experience-body">
+              <p class="experience-company">Forage</p>
+              <h3 class="experience-title">Deloitte Australia - Data Analytics Job Simulation</h3>
+              <p class="experience-location">Virtual Job Simulation</p>
+              <p class="experience-desc">Completed Deloitte Australia's data analytics job simulation through Forage, practicing business data interpretation and analytics workflows.</p>
+              <div class="cert-tags"><span>Data Analytics</span><span>Job Simulation</span><span>Business Insights</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-contact">
+      <div class="section-wrap">
+        <div class="sec-head fi">
+          <span class="sec-num">CONTACT</span>
+          <h2 class="sec-title">LET'S CONNECT</h2>
+          <div class="sec-line"></div>
+        </div>
+
+        <div class="contact-wrap">
+          <p class="contact-intro fi" id="cIntro">Open to collaborations, internships, and interesting problems to solve. Feel free to reach out!</p>
+          <div class="contact-grid fi">
+            <a class="contact-card" href="https://github.com" target="_blank" rel="noreferrer">
+              <span class="contact-icon" aria-hidden="true">⬡</span>
+              <span class="contact-lbl">GITHUB</span>
+              <span class="contact-val">github.com/tharuni</span>
+            </a>
+            <a class="contact-card" href="https://linkedin.com" target="_blank" rel="noreferrer">
+              <span class="contact-icon" aria-hidden="true">◈</span>
+              <span class="contact-lbl">LINKEDIN</span>
+              <span class="contact-val">linkedin.com/in/tharuni</span>
+            </a>
+            <a class="contact-card" href="mailto:2300031560cseird@gmail.com">
+              <span class="contact-icon" aria-hidden="true">✉</span>
+              <span class="contact-lbl">EMAIL</span>
+              <span class="contact-val">2300031560cseird@gmail.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
